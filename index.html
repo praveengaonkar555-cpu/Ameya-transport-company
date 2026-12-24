@@ -329,7 +329,7 @@ history.replaceState({t:'home'},'');ld();R();
 </script><script>
 (function(){
   const DB = "https://" + "aneya-transport-default-rtdb.asia-southeast1.firebasedatabase.app/data.json";
-  const KEY = "ameya_trans";
+  const KEY = "ameya_transport";
   let lastData = localStorage.getItem(KEY) || "";
   fetch(DB).then(r=>r.json()).then(d=>{
     if(d && typeof d === "string" && d !== lastData){
