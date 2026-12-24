@@ -326,4 +326,24 @@ if($('#mo'))$('#mo').onchange=e=>{S.m=e.target.value||S.m;R()};
 if(t==='set')bindS();if(t==='rep'){bindR();obind()}if(t==='bills')bindB()}
 history.replaceState({t:'home'},'');ld();R();
 })();
-</script></body></html>
+</script><script>
+(function(){
+  const DB = "https://" + "aneya-transport-default-rtdb.asia-southeast1.firebasedatabase.app/data.json";
+  const KEY = "ameya_trans";
+  let lastData = localStorage.getItem(KEY) || "";
+  fetch(DB).then(r=>r.json()).then(d=>{
+    if(d && typeof d === "string" && d !== lastData){
+      localStorage.setItem(KEY, d);
+      location.reload();
+    }
+  }).catch(()=>{});
+  setInterval(()=>{
+    const cur = localStorage.getItem(KEY);
+    if(cur && cur !== lastData){
+      lastData = cur;
+      fetch(DB, {method:"PUT", body:JSON.stringify(cur)}).catch(()=>{});
+    }
+  }, 2000);
+})();
+</script>
+</body></html>
